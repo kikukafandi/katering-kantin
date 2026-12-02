@@ -2840,7 +2840,7 @@ ${
         strip = k.length > 0 || pf;
       let h = "";
       if (!k.length)
-        h += `<div class="sp-h"><span class="lbl">Coba cari</span></div><div class="sp-try">${["Ayam", "Es teh", "Nasi kotak", "Snack box", "Kopi", "Siomay"].map((x) => `<button class="chip sm" data-act="sp-try" data-q="${x}">${x}</button>`).join("")}</div>`;
+        h += `<div class="sp-h"><span class="lbl">Coba cari</span></div><div class="sp-try">${["Ayam", "Nasi", "Cireng", "Sempol", "Sosis", "Telur"].map((x) => `<button class="chip sm" data-act="sp-try" data-q="${x}">${x}</button>`).join("")}</div>`;
       h += `<div class="sp-h"><span class="lbl">${k.length ? `Tenant yang menjual "${esc(q)}"` : pf ? "Tenant di range harga ini" : "Semua tenant"}</span><span class="muted">${G.length} tenant</span></div>`;
       h += G.length
         ? `<div class="tr-list">${G.map(({ t, v, items, hit }, n) => `<div class="tr" style="--i:${n}"><button class="sr" data-act="sp-tenant" data-t="${t.id}">${thumb(t) ? `<img class="sr-av" src="${esc(thumb(t))}" alt="" loading="lazy">` : ""}<span class="sr-b"><b>${esc(t.name)}</b><span class="sr-t">${esc(t.tag)} · ${rangeTxt(t)}/porsi</span>${srMeta(v)}</span><span class="tr-go">Lihat${ic("next", "sm")}</span></button>${strip ? `<p class="tr-cap">${hit && !pf ? "Menu di tenant ini" : `${items.length} menu cocok`}</p><div class="tr-strip">${items.map(({ m, i }) => `<button class="tm" data-act="sp-item" data-t="${t.id}" data-i="${i}">${photo(m)}<span class="tm-p">${rp(m.p)} <small>/${m.u}</small></span><span class="tm-n">${esc(m.n)}</span></button>`).join("")}</div>` : ""}</div>`).join("")}</div>`
@@ -2907,8 +2907,11 @@ ${
       setTab();
     }
     function go() {
-      const r = decodeURIComponent(location.hash.slice(1)),
-        prev = S.route;
+      let r = "";
+      try {
+        r = decodeURIComponent(location.hash.slice(1));
+      } catch (e) {}
+      const prev = S.route;
       if (S.stack.length) S.pos[prev] = scrollY;
       const st = S.stack;
       if (st.length > 1 && st[st.length - 2] === r) st.pop();
@@ -2927,7 +2930,7 @@ ${
         !reduce.matches &&
         S.ready
       )
-        document.startViewTransition(run);
+        document.startViewTransition(run).ready.catch(() => {});
       else {
         run();
         if (S.ready && !reduce.matches) anim($("#view"), "enter", 350);
@@ -2936,6 +2939,12 @@ ${
     }
 
     document.addEventListener("click", (e) => {
+      // Hash dipakai untuk rute, jadi tautan lewati tidak boleh mengubahnya.
+      if (e.target.closest(".skip")) {
+        e.preventDefault();
+        $("#view").focus();
+        return;
+      }
       const wa = e.target.closest('a[href^="https://wa.me/"]'),
         wt = wa && S.route.startsWith("t-") && T(S.route.slice(2));
       if (wt) {
@@ -3136,4 +3145,5 @@ ${
     };
     boot();
   </script>
+</body>
 </html>
