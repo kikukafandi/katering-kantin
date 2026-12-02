@@ -151,9 +151,9 @@ async function handle(req, res) {
   }
 
   // Pratinjau foto di panel (di mode GitHub, foto baru belum ada di situs publik sampai deploy selesai).
-  const img = /^\/img\/([a-z0-9-]+\.(jpg|jpeg|png|webp))$/.exec(p);
+  const img = /^\/img\/([a-z0-9_-]+\.(jpg|jpeg|png|webp))$/i.exec(p);
   if (req.method === 'GET' && img) {
-    try { return send(res, 200, await store.readImage(img[1]), { 'Content-Type': MIME[img[2]], 'Cache-Control': 'private, max-age=3600' }); }
+    try { return send(res, 200, await store.readImage(img[1]), { 'Content-Type': MIME[img[2].toLowerCase()], 'Cache-Control': 'private, max-age=3600' }); }
     catch (e) { if (e.status === 404 || e.code === 'ENOENT') return send(res, 404, 'Tidak ditemukan'); throw e; }
   }
   return send(res, 404, { error: 'Tidak ditemukan.' });

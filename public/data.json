@@ -334,28 +334,28 @@
           "description": "Siomay, risol, kue lapis, air mineral",
           "price": 10000,
           "unit": "box",
-          "image": "img/mas-yanto-snack-box.jpg"
+          "image": ""
         },
         {
           "name": "Siomay Box",
           "description": "Siomay, kentang, kol, telur, bumbu kacang",
           "price": 12000,
           "unit": "box",
-          "image": "img/mas-yanto-siomay.jpg"
+          "image": ""
         },
         {
           "name": "Batagor Box",
           "description": "Batagor goreng, bumbu kacang, jeruk limau",
           "price": 12000,
           "unit": "box",
-          "image": "img/mas-yanto-batagor.jpg"
+          "image": ""
         },
         {
           "name": "Cilok Cup",
           "description": "Cilok kuah kaldu pedas",
           "price": 6000,
           "unit": "cup",
-          "image": "img/mas-yanto-cilok.jpg"
+          "image": ""
         }
       ]
     }
